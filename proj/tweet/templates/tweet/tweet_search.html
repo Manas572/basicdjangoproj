@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block title %}Search Tweets{% endblock %}
+
+{% block content %}
+<h2>Search Results for "{{ query }}"</h2>
+
+<style>
+.card-img-top {
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+}
+</style>
+<hr>
+
+{% if user_exists %}
+    {% if tweets %}
+        <div class="row">
+            {% for tweet in tweets %}
+            <div class="col-md-4">
+                <div class="card my-3">
+                    {% if tweet.photo %}
+                        <img src="{{ tweet.photo.url }}" class="card-img-top" alt="tweet image">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ tweet.user.username }}</h5>
+                        <p class="card-text">{{ tweet.text }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>{{ query }} has no tweets yet.</p>
+    {% endif %}
+{% else %}
+    <p>User "{{ query }}" does not exist.</p>
+{% endif %}
+
+{% endblock %}

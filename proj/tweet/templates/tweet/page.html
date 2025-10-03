@@ -1,0 +1,43 @@
+{% extends "layout.html" %} 
+{% block title %}tweet{% endblock %} 
+{% block content %}
+<a class="btn btn-primary" href="{% url 'tweet_create' %}">Create</a>
+
+<style>
+  .card-img-top {
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+  }
+</style>
+
+<div class="row">
+  {% for tweet in tweets %}
+  <div class="col-md-4">
+    <div class="card my-3">
+      {% if tweet.photo %}
+      <img src="{{ tweet.photo.url }}" class="card-img-top" alt="tweet image" />
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ tweet.user.username }}</h5>
+
+        <p class="card-text">Tags: 
+          {% for tag in tweet.tags.all %}
+            {{ tag.name }}{% if not forloop.last %}, {% endif %}
+          {% empty %}
+            No tags
+          {% endfor %}
+        </p>
+
+        <p class="card-text">{{ tweet.text }}</p>
+        {% if tweet.user == request.user %}
+        <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-primary">Edit</a>
+        <a href="{% url 'tweet_del' tweet.id %}" class="btn btn-danger">Delete</a>
+        {% endif %}
+        <a href="{% url 'tweet_cmt' tweet.id %}" class="btn btn-light">Comment</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

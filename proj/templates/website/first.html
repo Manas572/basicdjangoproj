@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% block title %}first{% endblock %}
+
+{% block content %}
+ <div class="card" justify-content-center style="width: 18rem; ">
+  <img src="https://imgs.search.brave.com/H72CWa1H8jJJHHap6seHoGnqfN1yGhjvEhRhfpOtyaA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTI3/ODUyMTI4Ni9waG90/by93b29kZW4tYmxv/Y2tzLXdpdGgtd29y/ZHMtd3JpdHRlbi13/ZWxjb21lLmpwZz9z/PTYxMng2MTImdz0w/Jms9MjAmYz1LUndJ/RThfU3hTWlNsVFdP/UENlVzlGWktydmZD/aGxmT1hNLTRFRE9N/Mno4PQ" class="card-img-top" alt="...">
+  <div class="card-body">
+    <p class="card-text">Hello {{username}}</p>
+  </div>
+</div>
+{% endblock %}

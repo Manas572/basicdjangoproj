@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+
+{% block title %}Comment{% endblock %}
+
+{% block content %}
+<h2>Tweet by {{ tweet.user.username }}</h2>
+
+<style>
+.card-img-top {
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+}
+</style>
+
+<hr>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card my-3">
+      {% if tweet.photo %}
+        <img src="{{ tweet.photo.url }}" class="card-img-top" alt="tweet image">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ tweet.user.username }}</h5>
+        <p class="card-text">{{ tweet.text }}</p>
+        <small class="text-muted">{{ tweet.created_at }}</small>
+      </div>
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Comment as {{ request.user.username }}</label>
+        <textarea name="text" class="form-control" rows="3" placeholder="Write your comment..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+    <hr>
+
+    <h5>Comments:</h5>
+    {% for comment in tweet.comments.all %}
+      <div class="border rounded p-2 mb-2">
+        <strong>{{ comment.user.username }}</strong><br>
+        <p>{{ comment.text }}</p>
+        <small class="text-muted">{{ comment.created_at }}</small>
+      </div>
+    {% empty %}
+      <p>No comments yet. Be the first to comment!</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
